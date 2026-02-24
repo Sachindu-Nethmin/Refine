@@ -6,7 +6,7 @@ on:
 
 permissions:
   issues: write
-  contents: read
+  contents: write  # required to create audit commits
 
 jobs:
   validate-issue:
