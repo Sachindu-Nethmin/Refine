@@ -175,3 +175,19 @@ audit/
 ## Author
 
 **Sachindu Nethmin** — [@Sachindu-Nethmin](https://github.com/Sachindu-Nethmin)
+
+## Tests
+
+The validator's pure logic — title classification, keyword extraction, path filtering,
+file scoring and the per-language symbol extractors — is covered by unit tests:
+
+```bash
+cd .github/scripts/issue_validator
+go test ./...
+```
+
+They run on every push and pull request via `.github/workflows/test.yml`.
+
+## License
+
+[MIT](LICENSE) © Sachindu Nethmin
