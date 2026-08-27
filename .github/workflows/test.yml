@@ -1,0 +1,28 @@
+name: Test
+
+# Tests that only run locally stop being true. This runs the validator's unit tests on
+# every push and PR so a regression in classification or symbol extraction is caught
+# before it reaches an issue thread.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: go test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: .github/scripts/issue_validator/go.mod
+
+      - name: Run tests
+        working-directory: .github/scripts/issue_validator
+        run: go test -v ./...
+
+      - name: Vet
+        working-directory: .github/scripts/issue_validator
+        run: go vet ./...
