@@ -188,6 +188,11 @@ go test ./...
 
 They run on every push and pull request via `.github/workflows/test.yml`.
 
+## Review turnaround
+
+Pull requests to this repository are reviewed **within one day**. That is a commitment by
+the maintainer, not a measurement of past PRs.
+
 ## License
 
 [MIT](LICENSE) © Sachindu Nethmin
